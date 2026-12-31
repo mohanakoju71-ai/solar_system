@@ -6,28 +6,29 @@
     <title>Solstice Observatory</title>
     <meta
       name="description"
-      content="An interactive 3D celestial observatory and kinetic brass orrery built with pure HTML and JavaScript, featuring zero CSS files."
+      content="An interactive 3D Solar System set in deep space with asteroid belt, solar flares, constellations, guided tour, and planet facts—built with pure HTML, SVG, and JavaScript."
     />
     <meta property="og:title" content="Solstice Observatory" />
     <meta
       property="og:description"
-      content="An interactive 3D celestial observatory and kinetic brass orrery built with pure HTML and JavaScript, featuring zero CSS files."
+      content="An interactive 3D Solar System set in deep space with asteroid belt, solar flares, constellations, guided tour, and planet facts—built with pure HTML, SVG, and JavaScript."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body
-    bgcolor="#0a1120"
-    text="#f0ece3"
-    link="#e5b869"
-    vlink="#e5b869"
-    alink="#f8dca0"
+    bgcolor="#030512"
+    text="#f4efe4"
+    link="#e8be72"
+    vlink="#e8be72"
+    alink="#fff0c8"
     leftmargin="0"
     topmargin="0"
     marginwidth="0"
     marginheight="0"
     data-playing="true"
     data-exploded="false"
+    data-tour="false"
     data-mood="twilight"
     data-view="overview"
     data-selected="None"
@@ -36,97 +37,262 @@
       <table
         id="top-bar"
         width="100%"
-        bgcolor="#0d1526"
-        cellpadding="8"
-        cellspacing="0"
-        border="0"
-      >
-        <tr>
-          <td align="left" valign="middle">
-            <font face="Georgia, 'Times New Roman', serif" size="4" color="#f5efe2">
-              <b>Solstice Observatory</b>
-            </font>
-            &nbsp;&nbsp;<font face="Verdana, Arial, sans-serif" size="1" color="#8ea1bf">&middot;&nbsp;&nbsp;Interactive 3D Solar System</font>
-          </td>
-          <td align="right" valign="middle">
-            <nav aria-label="Camera views">
-              <button type="button" id="btn-view-overview" aria-pressed="true">Overview</button>
-              <button type="button" id="btn-view-core" aria-pressed="false">Core</button>
-              <button type="button" id="btn-view-islets" aria-pressed="false">Islets</button>
-              <button type="button" id="btn-view-skyward" aria-pressed="false">Skyward</button>
-              &nbsp;
-              <button type="button" id="btn-reset">Reset</button>
-            </nav>
-          </td>
-        </tr>
-      </table>
-    </header>
-
-    <main>
-      <table width="100%" bgcolor="#0a1120" cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td id="viewport-cell" align="center" valign="middle" bgcolor="#0a1120">
-            <canvas
-              id="scene-canvas"
-              data-testid="scene-canvas"
-              width="1280"
-              height="720"
-              aria-label="Interactive 3D Solstice Observatory celestial scene"
-            >
-              Your browser does not support WebGL canvas rendering.
-            </canvas>
-          </td>
-        </tr>
-      </table>
-    </main>
-
-    <footer>
-      <table
-        id="bottom-bar"
-        width="100%"
-        bgcolor="#0d1526"
+        bgcolor="#060a17"
         cellpadding="7"
         cellspacing="0"
         border="0"
       >
         <tr>
           <td align="left" valign="middle">
-            <button type="button" id="btn-play" aria-pressed="true">Pause</button>
-            &nbsp;
-            <button type="button" id="btn-explode" aria-pressed="false">Explode</button>
-            &nbsp;&nbsp;
-            <label for="select-mood">
-              <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">Sky:</font>
-            </label>
-            <select id="select-mood" aria-label="Sky lighting preset">
-              <option value="twilight" selected>Twilight</option>
-              <option value="dawn">Dawn</option>
-              <option value="golden">Golden</option>
-              <option value="midnight">Midnight</option>
-            </select>
-            &nbsp;&nbsp;
-            <label for="range-speed">
-              <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">Speed:</font>
-            </label>
-            <input
-              id="range-speed"
-              type="range"
-              min="0"
-              max="3"
-              step="0.1"
-              value="1"
-              aria-label="Animation speed"
-            />
-            <font face="'Courier New', monospace" size="1" color="#e5b869">
-              <span id="speed-readout">1.0x</span>
-            </font>
-            &nbsp;&nbsp;
-            <button type="button" id="btn-sound" aria-pressed="false">Sound Off</button>
+            &nbsp;&nbsp;<font face="Georgia, 'Times New Roman', serif" size="4" color="#f7f0e0"><b>Solstice Observatory</b></font>
+            &nbsp;&nbsp;<font face="Verdana, Arial, sans-serif" size="1" color="#8298c4">&middot;&nbsp;&nbsp;Deep Space Solar System</font>
           </td>
           <td align="right" valign="middle">
-            <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">
-              <span id="selected-readout">Drag to orbit &middot; Scroll to zoom &middot; Click any body</span>
-            </font>
+            <nav aria-label="Camera views">
+              <a href="#overview" role="button" id="btn-view-overview" aria-label="Overview" aria-pressed="true">
+                <svg width="86" height="30" viewBox="0 0 86 30" aria-hidden="true">
+                  <rect x="1" y="1" width="84" height="28" rx="14" fill="#1b2342" stroke="#e8be72" stroke-width="1.3" />
+                  <text x="43" y="19" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="600" fill="#fff0cc">Overview</text>
+                </svg>
+              </a>&nbsp;
+              <a href="#inner" role="button" id="btn-view-inner" aria-label="Inner planets" aria-pressed="false">
+                <svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true">
+                  <rect x="1" y="1" width="62" height="28" rx="14" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                  <text x="32" y="19" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#c8d6f0">Inner</text>
+                </svg>
+              </a>&nbsp;
+              <a href="#outer" role="button" id="btn-view-outer" aria-label="Outer giants" aria-pressed="false">
+                <svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true">
+                  <rect x="1" y="1" width="62" height="28" rx="14" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                  <text x="32" y="19" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#c8d6f0">Outer</text>
+                </svg>
+              </a>&nbsp;
+              <a href="#tour" role="button" id="btn-tour" aria-label="Guided tour" aria-pressed="false">
+                <svg width="74" height="30" viewBox="0 0 74 30" aria-hidden="true">
+                  <rect x="1" y="1" width="72" height="28" rx="14" fill="#131f3a" stroke="#4582b8" stroke-width="1.2" />
+                  <text x="37" y="19" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="600" fill="#b8e4ff">&#9654; Tour</text>
+                </svg>
+              </a>&nbsp;&nbsp;
+              <a href="#reset" role="button" id="btn-reset" aria-label="Reset view">
+                <svg width="66" height="30" viewBox="0 0 66 30" aria-hidden="true">
+                  <rect x="1" y="1" width="64" height="28" rx="14" fill="#17142b" stroke="#6c588e" stroke-width="1.1" />
+                  <text x="33" y="19" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#e2d2ff">Reset</text>
+                </svg>
+              </a>&nbsp;
+            </nav>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" height="1" cellpadding="0" cellspacing="0" border="0" bgcolor="#24345c">
+        <tr>
+          <td height="1" bgcolor="#24345c"></td>
+        </tr>
+      </table>
+    </header>
+
+    <main>
+      <table width="100%" bgcolor="#030512" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td id="viewport-cell" align="center" valign="middle" bgcolor="#030512">
+            <canvas
+              id="scene-canvas"
+              data-testid="scene-canvas"
+              width="1280"
+              height="720"
+              aria-label="Interactive 3D deep space Solar System"
+            >
+              Your browser does not support WebGL canvas rendering.
+            </canvas>
+          </td>
+          <td id="facts-cell" width="276" align="center" valign="top" bgcolor="#060b1b" hidden>
+            <table width="276" cellpadding="10" cellspacing="0" border="0" bgcolor="#060b1b">
+              <tr>
+                <td align="center" valign="top">
+                  <svg id="facts-svg" width="256" height="352" viewBox="0 0 256 352" aria-label="Selected world facts">
+                    <defs>
+                      <radialGradient id="fact-planet-grad" cx="35%" cy="32%" r="68%">
+                        <stop id="fact-grad-light" offset="0%" stop-color="#ffe6a8" />
+                        <stop id="fact-grad-mid" offset="58%" stop-color="#ff9e38" />
+                        <stop id="fact-grad-dark" offset="100%" stop-color="#3c1b0a" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="1" y="1" width="254" height="350" rx="16" fill="#0a1026" stroke="#2c3e6b" stroke-width="1.2" />
+                    <circle cx="128" cy="54" r="30" fill="#101836" stroke="#2c3e6b" stroke-width="1" />
+                    <circle id="fact-emblem" cx="128" cy="54" r="22" fill="url(#fact-planet-grad)" />
+                    <ellipse id="fact-ring" cx="128" cy="54" rx="34" ry="8" fill="none" stroke="#f0d9a2" stroke-width="2.2" transform="rotate(-18 128 54)" visibility="hidden" />
+                    <text id="fact-title" x="128" y="106" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#f7f0e0">The Sun</text>
+                    <text id="fact-class" x="128" y="124" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10" font-weight="600" fill="#e8be72">G-Type Main-Sequence Star</text>
+                    <text id="fact-summary" x="128" y="140" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#92a8d2">Incandescent heart of our Solar System</text>
+                    <line x1="18" y1="154" x2="238" y2="154" stroke="#202e54" stroke-width="1" />
+
+                    <text x="18" y="178" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#7c93bf">Distance</text>
+                    <text id="fact-distance" x="238" y="178" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e8effc">0 AU</text>
+
+                    <text x="18" y="202" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#7c93bf">Diameter</text>
+                    <text id="fact-diameter" x="238" y="202" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e8effc">1,392,700 km</text>
+
+                    <text x="18" y="226" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#7c93bf">Orbit Period</text>
+                    <text id="fact-period" x="238" y="226" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e8effc">230M yr</text>
+
+                    <text x="18" y="250" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#7c93bf">Temperature</text>
+                    <text id="fact-temp" x="238" y="250" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e8effc">5,500 °C</text>
+
+                    <text x="18" y="274" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#7c93bf">Moons</text>
+                    <text id="fact-moons" x="238" y="274" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e8effc">8 planets</text>
+
+                    <line x1="18" y1="288" x2="238" y2="288" stroke="#202e54" stroke-width="1" />
+                    <text id="fact-note-1" x="128" y="309" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#c0d2f0">Holds 99.86% of the Solar System</text>
+                    <text id="fact-note-2" x="128" y="324" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10" fill="#c0d2f0">mass and launches solar flares.</text>
+                    <text id="fact-status" x="128" y="342" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="9" fill="#6b84b8">TRACKING LIVE · DRAG TO ORBIT</text>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" valign="middle">
+                  <a href="#prev" role="button" id="btn-fact-prev" aria-label="Previous world">
+                    <svg width="70" height="28" viewBox="0 0 70 28" aria-hidden="true">
+                      <rect x="1" y="1" width="68" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                      <text x="35" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">&#8592; Prev</text>
+                    </svg>
+                  </a>&nbsp;
+                  <a href="#next" role="button" id="btn-fact-next" aria-label="Next world">
+                    <svg width="70" height="28" viewBox="0 0 70 28" aria-hidden="true">
+                      <rect x="1" y="1" width="68" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                      <text x="35" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">Next &#8594;</text>
+                    </svg>
+                  </a>&nbsp;
+                  <a href="#close-facts" role="button" id="btn-fact-close" aria-label="Close facts">
+                    <svg width="68" height="28" viewBox="0 0 68 28" aria-hidden="true">
+                      <rect x="1" y="1" width="66" height="26" rx="13" fill="#17142b" stroke="#6c588e" stroke-width="1.1" />
+                      <text x="34" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#e2d2ff">Close</text>
+                    </svg>
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr id="facts-row-mobile" hidden>
+          <td colspan="2" align="center" valign="middle" bgcolor="#080e22">
+            <table width="100%" cellpadding="6" cellspacing="0" border="0">
+              <tr>
+                <td align="left" valign="middle">
+                  <font face="Georgia, serif" size="2" color="#f7f0e0"><b id="mobile-fact-title">The Sun</b></font>
+                  &nbsp;<font face="Verdana, Arial, sans-serif" size="1" color="#e8be72"><span id="mobile-fact-stats"></span></font><br />
+                  <font face="Verdana, Arial, sans-serif" size="1" color="#9db2da"><span id="mobile-fact-note"></span></font>
+                </td>
+                <td align="right" valign="middle">
+                  <a href="#prev-m" role="button" id="btn-m-prev" aria-label="Previous world">
+                    <svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true">
+                      <rect x="1" y="1" width="30" height="24" rx="12" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                      <text x="16" y="17" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" fill="#c8d6f0">&#8592;</text>
+                    </svg>
+                  </a>
+                  <a href="#next-m" role="button" id="btn-m-next" aria-label="Next world">
+                    <svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true">
+                      <rect x="1" y="1" width="30" height="24" rx="12" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                      <text x="16" y="17" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" fill="#c8d6f0">&#8594;</text>
+                    </svg>
+                  </a>
+                  <a href="#close-m" role="button" id="btn-m-close" aria-label="Close facts">
+                    <svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true">
+                      <rect x="1" y="1" width="30" height="24" rx="12" fill="#17142b" stroke="#6c588e" stroke-width="1.1" />
+                      <text x="16" y="17" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" fill="#e2d2ff">&#215;</text>
+                    </svg>
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </main>
+
+    <footer>
+      <table width="100%" height="1" cellpadding="0" cellspacing="0" border="0" bgcolor="#24345c">
+        <tr>
+          <td height="1" bgcolor="#24345c"></td>
+        </tr>
+      </table>
+      <table
+        id="bottom-bar"
+        width="100%"
+        bgcolor="#060a17"
+        cellpadding="8"
+        cellspacing="0"
+        border="0"
+      >
+        <tr>
+          <td align="left" valign="middle">
+            &nbsp;
+            <a href="#play" role="button" id="btn-play" aria-label="Pause" aria-pressed="true">
+              <svg width="70" height="28" viewBox="0 0 70 28" aria-hidden="true">
+                <rect x="1" y="1" width="68" height="26" rx="13" fill="#1b2342" stroke="#e8be72" stroke-width="1.2" />
+                <text x="35" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="600" fill="#fff0cc">Pause</text>
+              </svg>
+            </a>&nbsp;
+            <a href="#expand" role="button" id="btn-explode" aria-label="Expand orbits" aria-pressed="false">
+              <svg width="76" height="28" viewBox="0 0 76 28" aria-hidden="true">
+                <rect x="1" y="1" width="74" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="38" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#c8d6f0">Expand</text>
+              </svg>
+            </a>&nbsp;&nbsp;
+            <svg width="50" height="28" viewBox="0 0 50 28" aria-hidden="true">
+              <text x="25" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#7c93bf">Galaxy</text>
+            </svg>&nbsp;
+            <a href="#mood-twilight" role="button" id="btn-mood-twilight" aria-label="Nebula galaxy" aria-pressed="true">
+              <svg width="64" height="28" viewBox="0 0 64 28" aria-hidden="true">
+                <rect x="1" y="1" width="62" height="26" rx="13" fill="#231942" stroke="#b388ff" stroke-width="1.2" />
+                <text x="32" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#f0e2ff">Nebula</text>
+              </svg>
+            </a>&nbsp;
+            <a href="#mood-dawn" role="button" id="btn-mood-dawn" aria-label="Rose galaxy" aria-pressed="false">
+              <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true">
+                <rect x="1" y="1" width="52" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="27" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">Rose</text>
+              </svg>
+            </a>&nbsp;
+            <a href="#mood-golden" role="button" id="btn-mood-golden" aria-label="Aurora galaxy" aria-pressed="false">
+              <svg width="62" height="28" viewBox="0 0 62 28" aria-hidden="true">
+                <rect x="1" y="1" width="60" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="31" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">Aurora</text>
+              </svg>
+            </a>&nbsp;
+            <a href="#mood-midnight" role="button" id="btn-mood-midnight" aria-label="Deep space" aria-pressed="false">
+              <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true">
+                <rect x="1" y="1" width="52" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="27" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">Deep</text>
+              </svg>
+            </a>&nbsp;&nbsp;
+            <svg width="46" height="28" viewBox="0 0 46 28" aria-hidden="true">
+              <text x="23" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="500" fill="#7c93bf">Speed</text>
+            </svg>&nbsp;
+            <a href="#slower" role="button" id="btn-speed-down" aria-label="Slow down">
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="14" cy="14" r="12" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="14" y="18.5" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="14" fill="#c8d6f0">&#8722;</text>
+              </svg>
+            </a>
+            <svg width="42" height="28" viewBox="0 0 42 28" aria-hidden="true">
+              <text id="speed-readout" x="21" y="18" text-anchor="middle" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" fill="#e8be72">1.0x</text>
+            </svg>
+            <a href="#faster" role="button" id="btn-speed-up" aria-label="Speed up">
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="14" cy="14" r="12" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="14" y="18.5" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="14" fill="#c8d6f0">+</text>
+              </svg>
+            </a>&nbsp;&nbsp;
+            <a href="#sound" role="button" id="btn-sound" aria-label="Sound Off" aria-pressed="false">
+              <svg width="86" height="28" viewBox="0 0 86 28" aria-hidden="true">
+                <rect x="1" y="1" width="84" height="26" rx="13" fill="#0d1328" stroke="#2c3e6b" stroke-width="1.1" />
+                <text x="43" y="18" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c8d6f0">Sound Off</text>
+              </svg>
+            </a>
+          </td>
+          <td align="right" valign="middle">
+            <font face="Verdana, Arial, sans-serif" size="1" color="#92a8d2">
+              <span id="selected-readout">Click any planet or the Sun to explore</span>
+            </font>&nbsp;&nbsp;
           </td>
         </tr>
       </table>

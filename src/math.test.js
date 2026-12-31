@@ -1,20 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ASTEROID_BELT,
   CAMERA_PRESETS,
   LIGHTING_MOODS,
   PLANET_DEFS,
+  SUN_DATA,
+  TOUR_DWELL_SECONDS,
+  TOUR_ORDER,
+  VIEW_CARDS,
   clampSpeed,
   computeCanvasSize,
+  computeFocusOffset,
   computeOrbitPosition,
+  computeOrbitWaveGlow,
   computePulseState,
-  computeRingExplodeOffset,
   computeTransitionFov,
-  computeWingFlap,
   createSeededRng,
   damp,
   easeInOutCubic,
   evaluateBezierArc,
+  getAdjacentBodyId,
+  getBodyById,
 } from './math.js';
 
 test('damp converges monotonically toward target and handles zero dt', () => {
@@ -26,29 +33,38 @@ test('damp converges monotonically toward target and handles zero dt', () => {
   assert.ok(Math.abs(damp(0, 10, 100, 0.2) - 10) < 0.001);
 });
 
-test('computeOrbitPosition expands radius and lifts when exploded', () => {
-  const orbit = PLANET_DEFS[1];
+test('computeOrbitPosition expands radius when exploded', () => {
+  const orbit = PLANET_DEFS[2]; // Earth
   const base = computeOrbitPosition(orbit, 1.5, 0);
   const expanded = computeOrbitPosition(orbit, 1.5, 1);
   const baseDist = Math.hypot(base[0], base[2]);
   const expDist = Math.hypot(expanded[0], expanded[2]);
   assert.ok(expDist > baseDist);
-  assert.ok(expanded[1] > base[1]);
 });
 
-test('computeRingExplodeOffset centers rings symmetrically', () => {
-  assert.equal(computeRingExplodeOffset(0, 4, 0), 0);
-  const r0 = computeRingExplodeOffset(0, 4, 1);
-  const r3 = computeRingExplodeOffset(3, 4, 1);
-  assert.ok(Math.abs(r0 + r3) < 1e-9);
-  assert.ok(r3 > r0);
+test('asteroid belt sits cleanly between Mars and Jupiter orbits', () => {
+  const mars = getBodyById('mars');
+  const jupiter = getBodyById('jupiter');
+  assert.ok(mars && jupiter);
+  assert.ok(ASTEROID_BELT.innerRadius > mars.radius);
+  assert.ok(ASTEROID_BELT.outerRadius < jupiter.radius);
+  assert.ok(ASTEROID_BELT.count >= 1000);
 });
 
-test('computeWingFlap stays bounded and periodic', () => {
-  for (let i = 0; i < 40; i += 1) {
-    const angle = computeWingFlap(i * 0.25, 4.2, 0.7);
-    assert.ok(angle >= -0.65 && angle <= 0.65);
-  }
+test('tour helpers cycle seamlessly through Sun and all 8 planets', () => {
+  assert.equal(TOUR_ORDER.length, 9);
+  assert.equal(getAdjacentBodyId('sun', 1), 'mercury');
+  assert.equal(getAdjacentBodyId('sun', -1), 'neptune');
+  assert.equal(getAdjacentBodyId('neptune', 1), 'sun');
+  assert.equal(getBodyById('sun')?.name, SUN_DATA.name);
+  assert.equal(getBodyById('saturn')?.name, 'Saturn');
+  assert.equal(getBodyById('pluto'), null);
+});
+
+test('computeFocusOffset scales framing generously for Saturn and Sun', () => {
+  const merc = computeFocusOffset(0.42, 'mercury');
+  const sat = computeFocusOffset(1.38, 'saturn');
+  assert.ok(Math.hypot(...sat) > Math.hypot(...merc));
 });
 
 test('clampSpeed restricts values to 0.0..3.0 at 0.1 resolution', () => {
@@ -58,9 +74,10 @@ test('clampSpeed restricts values to 0.0..3.0 at 0.1 resolution', () => {
   assert.equal(clampSpeed(Number.NaN), 1);
 });
 
-test('computeCanvasSize reserves header and footer without going below minimum', () => {
-  assert.deepEqual(computeCanvasSize(1440, 900, 48, 44), {width: 1440, height: 804});
-  assert.deepEqual(computeCanvasSize(120, 180, 100, 100), {width: 200, height: 200});
+test('computeCanvasSize reserves header, footer, and optional side panel', () => {
+  assert.deepEqual(computeCanvasSize(1440, 900, 49, 49, 0), { width: 1440, height: 796 });
+  assert.deepEqual(computeCanvasSize(1440, 900, 49, 49, 280), { width: 1160, height: 796 });
+  assert.deepEqual(computeCanvasSize(120, 180, 100, 100, 0), { width: 200, height: 200 });
 });
 
 test('createSeededRng is deterministic for the same seed', () => {
@@ -71,12 +88,13 @@ test('createSeededRng is deterministic for the same seed', () => {
   assert.equal(a(), b());
 });
 
-test('presets and moods expose expected keys', () => {
-  assert.ok(CAMERA_PRESETS.overview && CAMERA_PRESETS.core);
+test('presets, moods, and planet facts expose expected keys', () => {
+  assert.ok(CAMERA_PRESETS.overview && CAMERA_PRESETS.inner && CAMERA_PRESETS.outer);
   assert.ok(LIGHTING_MOODS.twilight && LIGHTING_MOODS.dawn && LIGHTING_MOODS.golden && LIGHTING_MOODS.midnight);
   assert.equal(PLANET_DEFS.length, 8);
-  assert.equal(PLANET_DEFS[0].id, 'mercury');
-  assert.equal(PLANET_DEFS[7].id, 'neptune');
+  for (const p of PLANET_DEFS) {
+    assert.ok(p.facts.distance && p.facts.diameter && p.facts.period && p.facts.note);
+  }
 });
 
 test('easeInOutCubic hits endpoints and mid-point cleanly', () => {
@@ -113,3 +131,20 @@ test('computePulseState grows and fades out over duration', () => {
   assert.equal(done.active, false);
   assert.equal(done.opacity, 0);
 });
+
+test('TOUR_DWELL_SECONDS stays between 3 and 4 seconds and VIEW_CARDS expose full info', () => {
+  assert.ok(TOUR_DWELL_SECONDS >= 3.0 && TOUR_DWELL_SECONDS <= 4.0);
+  for (const key of ['overview', 'inner', 'outer']) {
+    const card = VIEW_CARDS[key];
+    assert.ok(card && card.name && card.summary && card.facts.note);
+  }
+});
+
+test('computeOrbitWaveGlow ripples sequentially inside the targeted zone', () => {
+  assert.ok(computeOrbitWaveGlow(0, 0.45, 'inner') > 0.7);
+  assert.equal(computeOrbitWaveGlow(5, 0.45, 'inner'), 0);
+  assert.equal(computeOrbitWaveGlow(1, 0.45, 'outer'), 0);
+  assert.ok(computeOrbitWaveGlow(4, 0.45, 'outer') > 0.7);
+  assert.ok(computeOrbitWaveGlow(7, 1.4, 'all') > 0.7);
+});
+

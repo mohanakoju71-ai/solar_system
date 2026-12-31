@@ -22,7 +22,7 @@ export default defineConfig(() => {
       },
     ],
     optimizeDeps: {
-      include: ['three'],
+      include: ['three', 'three/examples/jsm/controls/OrbitControls.js'],
     },
     resolve: {
       alias: {

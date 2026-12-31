@@ -1,127 +1,146 @@
 /**
- * Pure simulation math, presets, and kinematics for Solstice Observatory.
+ * Pure simulation math, Solar System catalog, tour helpers, and kinematics.
  * Decoupled from DOM and Three.js renderer so logic can be unit-tested cleanly.
  */
+
+export const SUN_DATA = {
+  id: 'sun',
+  name: 'The Sun',
+  classification: 'G-Type Main-Sequence Star',
+  summary: 'Incandescent heart of our Solar System',
+  size: 2.8,
+  color: '#ffae42',
+  accent: '#ffe38f',
+  facts: {
+    distance: '0 AU (Center)',
+    diameter: '1,392,700 km',
+    period: '230M yr (Galactic)',
+    temperature: '5,500 °C surface',
+    moons: '8 planets orbiting',
+    note: 'Holds 99.86% of the Solar System mass and launches golden plasma flares across space.',
+  },
+};
+
+export const TOUR_DWELL_SECONDS = 3.5;
+
+export const VIEW_CARDS = {
+  overview: {
+    id: 'view-overview',
+    name: 'Solar System',
+    classification: '1 Star · 8 Planets · 1,100+ Rocks',
+    summary: 'Our cosmic home inside the Milky Way',
+    color: '#7a4ce0',
+    accent: '#ffd984',
+    facts: {
+      distance: '30.1 AU span',
+      diameter: '9 billion km wide',
+      period: '4.6 billion yr old',
+      temperature: '-200 to 5,500 °C',
+      moons: '290+ known moons',
+      note: 'Click Inner for rocky worlds, Outer for giant planets, or Tour for a 3.5s guided flyby.',
+    },
+  },
+  inner: {
+    id: 'view-inner',
+    name: 'Inner System',
+    classification: '4 Rocky Terrestrial Worlds',
+    summary: 'Mercury, Venus, Earth & Mars',
+    color: '#d97638',
+    accent: '#ffe0a0',
+    facts: {
+      distance: '0.39 to 1.52 AU',
+      diameter: '4,879–12,742 km',
+      period: '88 to 687 days',
+      temperature: '-180 to 465 °C',
+      moons: '3 total moons',
+      note: 'Compact dense worlds warmed by the Sun with rocky crusts, iron cores, and bright skies.',
+    },
+  },
+  outer: {
+    id: 'view-outer',
+    name: 'Outer System',
+    classification: 'Asteroid Belt & 4 Giant Worlds',
+    summary: 'Jupiter, Saturn, Uranus & Neptune',
+    color: '#3474dc',
+    accent: '#88e2ff',
+    facts: {
+      distance: '2.7 to 30.1 AU',
+      diameter: '49,244–139,820 km',
+      period: '12 to 165 years',
+      temperature: '-200 to -110 °C',
+      moons: '285+ known moons',
+      note: 'Beyond the rocky Asteroid Belt lie vast gas and ice giants sculpted with rings and storms.',
+    },
+  },
+};
 
 export const CAMERA_PRESETS = {
   overview: {
     label: 'Overview',
-    position: [17.8, 10.6, 24.5],
-    target: [0, 3.9, 0],
-    duration: 1.35,
-    arcLift: 6.2,
+    position: [26, 22, 54],
+    target: [0, 0, 0],
+    duration: 1.4,
+    arcLift: 9.0,
     fovBoost: 7.5,
   },
-  core: {
-    label: 'Core',
-    position: [5.4, 5.5, 7.6],
-    target: [0, 4.95, 0],
-    duration: 1.25,
-    arcLift: 3.4,
+  inner: {
+    label: 'Inner',
+    position: [13.5, 8.2, 16.5],
+    target: [0.5, 0, 0],
+    duration: 1.35,
+    arcLift: 5.5,
     fovBoost: 8.5,
   },
-  islets: {
-    label: 'Islets',
-    position: [-26.5, 11.2, 22.0],
-    target: [0.0, 3.6, -2.5],
-    duration: 1.55,
-    arcLift: 8.0,
-    fovBoost: 10.0,
-  },
-  skyward: {
-    label: 'Skyward',
-    position: [9.2, 1.35, 12.2],
-    target: [0, 8.8, -1.5],
-    duration: 1.45,
-    arcLift: -1.8,
-    fovBoost: 12.0,
+  outer: {
+    label: 'Outer',
+    position: [-28, 16, 36],
+    target: [8, 0, 0],
+    duration: 1.5,
+    arcLift: 8.5,
+    fovBoost: 9.5,
   },
 };
 
 export const LIGHTING_MOODS = {
   twilight: {
-    label: 'Twilight',
-    skyTop: '#0b1836',
-    skyMid: '#2a4576',
-    skyHorizon: '#e59d6c',
-    fogColor: '#48557c',
-    fogDensity: 0.0105,
-    keyColor: '#ffd09c',
-    keyIntensity: 3.1,
-    keyPosition: [18, 14, 15],
-    hemiSky: '#82ace8',
-    hemiGround: '#3e3854',
-    hemiIntensity: 1.25,
-    rimColor: '#98cbff',
-    rimIntensity: 1.45,
-    starOpacity: 0.8,
-    cloudColor: '#d49a89',
-    cloudShadow: '#2b3b64',
-    sunColor: '#ffe7ba',
-    sunDir: [0.68, 0.24, -0.69],
+    label: 'Nebula',
+    skyTop: '#030512',
+    skyMid: '#101438',
+    skyHorizon: '#2a1654',
+    nebulaA: '#7a4ce0',
+    nebulaB: '#288ac4',
+    dustTint: '#d8a6ff',
+    starOpacity: 1.0,
   },
   dawn: {
-    label: 'Dawn',
-    skyTop: '#24457c',
-    skyMid: '#8a8fb8',
-    skyHorizon: '#f4c095',
-    fogColor: '#a79bb0',
-    fogDensity: 0.0105,
-    keyColor: '#ffd9b0',
-    keyIntensity: 3.1,
-    keyPosition: [-16, 11, 16],
-    hemiSky: '#a8cbf5',
-    hemiGround: '#594c5c',
-    hemiIntensity: 1.25,
-    rimColor: '#ffd0c4',
-    rimIntensity: 1.0,
-    starOpacity: 0.28,
-    cloudColor: '#f2c8b6',
-    cloudShadow: '#5e6b92',
-    sunColor: '#fff0cc',
-    sunDir: [-0.62, 0.28, -0.73],
+    label: 'Rose',
+    skyTop: '#060312',
+    skyMid: '#1c1038',
+    skyHorizon: '#461a48',
+    nebulaA: '#dc629e',
+    nebulaB: '#6a4cc8',
+    dustTint: '#ffc2dc',
+    starOpacity: 1.0,
   },
   golden: {
-    label: 'Golden',
-    skyTop: '#1f4f85',
-    skyMid: '#5a8eb8',
-    skyHorizon: '#f2d399',
-    fogColor: '#8ba4ba',
-    fogDensity: 0.009,
-    keyColor: '#fff0cc',
-    keyIntensity: 3.3,
-    keyPosition: [16, 20, 12],
-    hemiSky: '#b7daf7',
-    hemiGround: '#63533d',
-    hemiIntensity: 1.35,
-    rimColor: '#ffd9a0',
-    rimIntensity: 1.1,
-    starOpacity: 0.08,
-    cloudColor: '#fae8cc',
-    cloudShadow: '#5d7a99',
-    sunColor: '#fff8de',
-    sunDir: [0.46, 0.56, -0.68],
+    label: 'Aurora',
+    skyTop: '#020710',
+    skyMid: '#0a2036',
+    skyHorizon: '#123a48',
+    nebulaA: '#2ac4ac',
+    nebulaB: '#4e7ee6',
+    dustTint: '#9efae8',
+    starOpacity: 0.96,
   },
   midnight: {
-    label: 'Midnight',
-    skyTop: '#040814',
-    skyMid: '#0d1b38',
-    skyHorizon: '#1e3a60',
-    fogColor: '#0e192e',
-    fogDensity: 0.012,
-    keyColor: '#bcd6ff',
-    keyIntensity: 2.35,
-    keyPosition: [-14, 18, 12],
-    hemiSky: '#4a70b0',
-    hemiGround: '#1a1e30',
-    hemiIntensity: 0.9,
-    rimColor: '#f0b86e',
-    rimIntensity: 1.4,
+    label: 'Deep',
+    skyTop: '#010207',
+    skyMid: '#050b1c',
+    skyHorizon: '#0b1634',
+    nebulaA: '#2d52a8',
+    nebulaB: '#182452',
+    dustTint: '#a6c6ff',
     starOpacity: 1.0,
-    cloudColor: '#3d5885',
-    cloudShadow: '#0a1224',
-    sunColor: '#dbe9ff',
-    sunDir: [-0.52, 0.45, -0.72],
   },
 };
 
@@ -129,108 +148,240 @@ export const PLANET_DEFS = [
   {
     id: 'mercury',
     name: 'Mercury',
-    summary: 'Cratered Rocky World · 1st from the Sun',
-    radius: 1.65,
-    size: 0.16,
-    speed: 0.92,
-    phase: 0.3,
-    inclination: 0.09,
-    bobAmp: 0.05,
-    color: '#9c968e',
-    accent: '#c8c2b8',
+    classification: 'Terrestrial Planet · 1st',
+    summary: 'Swift cratered world hugging the Sun',
+    radius: 5.5,
+    size: 0.42,
+    speed: 0.86,
+    phase: 0.35,
+    inclination: 0.08,
+    bobAmp: 0.08,
+    tilt: 0.03,
+    spinSpeed: 0.35,
+    color: '#a89f96',
+    accent: '#dcd3c7',
+    facts: {
+      distance: '0.39 AU (58M km)',
+      diameter: '4,879 km',
+      period: '88 Earth days',
+      temperature: '-180 to 430 °C',
+      moons: '0',
+      note: 'Its huge iron core spans nearly 85% of the planet width, leaving cliff ridges everywhere.',
+    },
   },
   {
     id: 'venus',
     name: 'Venus',
-    summary: 'Golden Cloud World · 2nd from the Sun',
-    radius: 2.25,
-    size: 0.24,
-    speed: 0.72,
-    phase: 1.6,
-    inclination: -0.06,
-    bobAmp: 0.07,
-    color: '#d9b37c',
-    accent: '#f5dcad',
+    classification: 'Terrestrial Planet · 2nd',
+    summary: 'Cloud-veiled amber furnace',
+    radius: 7.7,
+    size: 0.66,
+    speed: 0.66,
+    phase: 1.65,
+    inclination: -0.05,
+    bobAmp: 0.1,
+    tilt: 3.09,
+    spinSpeed: -0.18,
+    color: '#ddb478',
+    accent: '#fae2b8',
+    facts: {
+      distance: '0.72 AU (108M km)',
+      diameter: '12,104 km',
+      period: '225 Earth days',
+      temperature: '465 °C avg',
+      moons: '0',
+      note: 'Spins backward under golden sulfuric clouds, making a single day longer than its year.',
+    },
   },
   {
     id: 'earth',
     name: 'Earth',
-    summary: 'Ocean World & Moon · 3rd from the Sun',
-    radius: 2.95,
-    size: 0.27,
-    speed: 0.56,
+    classification: 'Terrestrial Planet · 3rd',
+    summary: 'Living ocean world & lunar companion',
+    radius: 10.2,
+    size: 0.74,
+    speed: 0.52,
     phase: 2.85,
-    inclination: 0.04,
-    bobAmp: 0.08,
-    color: '#2c6fb8',
-    accent: '#7cd4ff',
+    inclination: 0.03,
+    bobAmp: 0.12,
+    tilt: 0.41,
+    spinSpeed: 0.95,
+    color: '#2e78cc',
+    accent: '#7cd8ff',
+    facts: {
+      distance: '1.00 AU (150M km)',
+      diameter: '12,742 km',
+      period: '365.25 days',
+      temperature: '15 °C avg',
+      moons: '1 (Moon)',
+      note: 'Glowing golden cities trace its night hemisphere beneath swirling white cloud bands.',
+    },
   },
   {
     id: 'mars',
     name: 'Mars',
-    summary: 'Rust Desert World · 4th from the Sun',
-    radius: 3.65,
-    size: 0.22,
-    speed: 0.44,
+    classification: 'Terrestrial Planet · 4th',
+    summary: 'Rust-red canyon & polar cap world',
+    radius: 12.8,
+    size: 0.56,
+    speed: 0.41,
     phase: 4.15,
-    inclination: -0.08,
-    bobAmp: 0.09,
-    color: '#c45b3b',
-    accent: '#eb906e',
+    inclination: -0.07,
+    bobAmp: 0.14,
+    tilt: 0.44,
+    spinSpeed: 0.88,
+    color: '#cf5d3b',
+    accent: '#f59876',
+    facts: {
+      distance: '1.52 AU (228M km)',
+      diameter: '6,779 km',
+      period: '687 Earth days',
+      temperature: '-65 °C avg',
+      moons: '2 (Phobos, Deimos)',
+      note: 'Home to Olympus Mons, a shield volcano nearly three times taller than Mount Everest.',
+    },
   },
   {
     id: 'jupiter',
     name: 'Jupiter',
-    summary: 'Great Red Spot Giant · 5th from the Sun',
-    radius: 4.85,
-    size: 0.52,
-    speed: 0.30,
-    phase: 0.85,
-    inclination: 0.05,
-    bobAmp: 0.12,
-    color: '#c89d72',
-    accent: '#ecd3b2',
+    classification: 'Gas Giant · 5th',
+    summary: 'Colossal banded storm world',
+    radius: 19.6,
+    size: 1.65,
+    speed: 0.25,
+    phase: 0.78,
+    inclination: 0.04,
+    bobAmp: 0.2,
+    tilt: 0.05,
+    spinSpeed: 1.45,
+    color: '#cfa074',
+    accent: '#f2d8b6',
+    facts: {
+      distance: '5.20 AU (778M km)',
+      diameter: '139,820 km',
+      period: '11.9 Earth years',
+      temperature: '-110 °C clouds',
+      moons: '95 known',
+      note: 'Its Great Red Spot is a raging cyclone wider than Earth, escorted by icy Europa and Io.',
+    },
   },
   {
     id: 'saturn',
     name: 'Saturn',
-    summary: 'Iconic Ringed Giant · 6th from the Sun',
-    radius: 6.25,
-    size: 0.44,
-    speed: 0.22,
-    phase: 3.6,
-    inclination: -0.1,
-    bobAmp: 0.14,
-    color: '#d9c08e',
-    accent: '#f4e5c0',
+    classification: 'Gas Giant · 6th',
+    summary: 'Jewel of the Solar System rings',
+    radius: 25.0,
+    size: 1.38,
+    speed: 0.18,
+    phase: 3.55,
+    inclination: -0.08,
+    bobAmp: 0.24,
+    tilt: 0.46,
+    spinSpeed: 1.32,
+    color: '#dfc48e',
+    accent: '#faecc8',
+    facts: {
+      distance: '9.58 AU (1.43B km)',
+      diameter: '116,460 km',
+      period: '29.5 Earth years',
+      temperature: '-140 °C clouds',
+      moons: '146 known',
+      note: 'Sculpted rings of ice dust stretch over 280,000 km wide yet stand only meters thick.',
+    },
   },
   {
     id: 'uranus',
     name: 'Uranus',
-    summary: 'Tilted Ice Giant · 7th from the Sun',
-    radius: 7.45,
-    size: 0.34,
-    speed: 0.16,
-    phase: 5.1,
-    inclination: 0.13,
-    bobAmp: 0.16,
-    color: '#7cd1dc',
-    accent: '#c0f2f7',
+    classification: 'Ice Giant · 7th',
+    summary: 'Sideways pale aquamarine world',
+    radius: 29.8,
+    size: 0.98,
+    speed: 0.13,
+    phase: 5.05,
+    inclination: 0.11,
+    bobAmp: 0.26,
+    tilt: 1.71,
+    spinSpeed: -1.05,
+    color: '#7cd8e2',
+    accent: '#c8f8fc',
+    facts: {
+      distance: '19.2 AU (2.87B km)',
+      diameter: '50,724 km',
+      period: '84 Earth years',
+      temperature: '-195 °C clouds',
+      moons: '28 known',
+      note: 'Rolls along its orbit tilted nearly 98 degrees, flanked by a crisp vertical ring.',
+    },
   },
   {
     id: 'neptune',
     name: 'Neptune',
-    summary: 'Deep Cobalt Ice Giant · 8th from the Sun',
-    radius: 8.6,
-    size: 0.33,
-    speed: 0.12,
+    classification: 'Ice Giant · 8th',
+    summary: 'Deep cobalt windswept giant',
+    radius: 34.4,
+    size: 0.94,
+    speed: 0.1,
     phase: 1.95,
-    inclination: -0.12,
-    bobAmp: 0.18,
-    color: '#2e58c4',
-    accent: '#7ea8ff',
+    inclination: -0.1,
+    bobAmp: 0.28,
+    tilt: 0.49,
+    spinSpeed: 1.12,
+    color: '#3464dc',
+    accent: '#88b4ff',
+    facts: {
+      distance: '30.1 AU (4.50B km)',
+      diameter: '49,244 km',
+      period: '165 Earth years',
+      temperature: '-200 °C clouds',
+      moons: '16 known',
+      note: 'Supersonic methane winds whip across its indigo clouds at over 2,000 km per hour.',
+    },
   },
 ];
+
+export const ASTEROID_BELT = {
+  innerRadius: 14.5,
+  outerRadius: 17.1,
+  count: 1100,
+  verticalSpread: 1.4,
+};
+
+export const TOUR_ORDER = ['sun', ...PLANET_DEFS.map((p) => p.id)];
+
+/**
+ * Looks up metadata and facts for the Sun or any planet by id.
+ * @param {string} id
+ */
+export function getBodyById(id) {
+  if (id === 'sun') return SUN_DATA;
+  return PLANET_DEFS.find((p) => p.id === id) || null;
+}
+
+/**
+ * Returns the next or previous body id along the guided tour sequence.
+ * @param {string | null} currentId
+ * @param {number} step +1 or -1
+ * @returns {string}
+ */
+export function getAdjacentBodyId(currentId, step = 1) {
+  const idx = TOUR_ORDER.indexOf(currentId || 'sun');
+  const safeIdx = idx < 0 ? 0 : idx;
+  const n = TOUR_ORDER.length;
+  return TOUR_ORDER[((safeIdx + step) % n + n) % n];
+}
+
+/**
+ * Computes a flattering camera viewing offset for flying up to the Sun or a planet.
+ * @param {number} bodySize radius of target sphere
+ * @param {string} bodyId
+ * @returns {[number, number, number]}
+ */
+export function computeFocusOffset(bodySize, bodyId) {
+  const mult = bodyId === 'sun' ? 4.8 : bodyId === 'saturn' ? 5.2 : 4.2;
+  const dist = Math.max(2.3, bodySize * mult);
+  const yFactor = bodyId === 'saturn' ? 0.58 : 0.36;
+  return [dist * 0.72, dist * yFactor, dist * 0.85];
+}
 
 /**
  * Exponential frame-rate independent damping.
@@ -247,52 +398,29 @@ export function damp(current, target, lambda, dt) {
 
 /**
  * Computes a 3D orbital position with inclination, gentle vertical bob,
- * and optional exploded-view radial expansion.
+ * and optional expanded showcase separation.
  * @param {{ radius: number, speed: number, phase: number, inclination: number, bobAmp: number }} orbit
  * @param {number} time
- * @param {number} explodeFactor 0 = assembled, 1 = expanded
+ * @param {number} explodeFactor 0 = normal, 1 = expanded 3D showcase
  * @returns {[number, number, number]}
  */
 export function computeOrbitPosition(orbit, time, explodeFactor = 0) {
-  const expand = 1 + Math.max(0, Math.min(1, explodeFactor)) * 0.42;
+  const clamped = Math.max(0, Math.min(1, explodeFactor));
+  const expand = 1 + clamped * 0.34;
   const r = orbit.radius * expand;
   const angle = time * orbit.speed + orbit.phase;
   const flatX = Math.cos(angle) * r;
   const flatZ = Math.sin(angle) * r;
-  const tiltedY = flatZ * Math.sin(orbit.inclination);
-  const tiltedZ = flatZ * Math.cos(orbit.inclination);
+  const incl = orbit.inclination + clamped * 0.14 * (orbit.inclination >= 0 ? 1 : -1);
+  const tiltedY = flatZ * Math.sin(incl);
+  const tiltedZ = flatZ * Math.cos(incl);
   const bob = Math.sin(time * (orbit.speed * 2.1) + orbit.phase) * orbit.bobAmp;
-  const lift = Math.max(0, Math.min(1, explodeFactor)) * 1.15;
-  return [flatX, tiltedY + bob + lift, tiltedZ];
+  const tierOffset = clamped * Math.sin(orbit.phase * 1.7) * 3.8;
+  return [flatX, tiltedY + bob + tierOffset, tiltedZ];
 }
 
 /**
- * Computes the vertical exploded-view offset for a layered astrolabe ring.
- * @param {number} ringIndex
- * @param {number} totalRings
- * @param {number} explodeFactor
- * @returns {number}
- */
-export function computeRingExplodeOffset(ringIndex, totalRings, explodeFactor) {
-  const center = (totalRings - 1) / 2;
-  const factor = Math.max(0, Math.min(1, explodeFactor));
-  const value = (ringIndex - center) * 1.45 * factor;
-  return value === 0 ? 0 : value;
-}
-
-/**
- * Computes articulated wing flap angle for sky gliders.
- * @param {number} time
- * @param {number} freq
- * @param {number} phase
- * @returns {number} radians
- */
-export function computeWingFlap(time, freq, phase) {
-  return Math.sin(time * freq + phase) * 0.52 + 0.08 * Math.sin(time * freq * 2 + phase);
-}
-
-/**
- * Clamps and snaps the animation speed multiplier from UI slider input.
+ * Clamps and snaps the animation speed multiplier from UI buttons.
  * @param {number} raw
  * @returns {number}
  */
@@ -302,18 +430,19 @@ export function clampSpeed(raw) {
 }
 
 /**
- * Computes canvas pixel dimensions so header + canvas + footer fit the viewport cleanly.
+ * Computes canvas pixel dimensions so header + optional side facts panel + footer fit cleanly.
  * @param {number} viewportWidth
  * @param {number} viewportHeight
  * @param {number} headerHeight
  * @param {number} footerHeight
+ * @param {number} sidePanelWidth
  * @returns {{ width: number, height: number }}
  */
-export function computeCanvasSize(viewportWidth, viewportHeight, headerHeight, footerHeight) {
-  const width = Math.max(200, Math.floor(viewportWidth));
-  const reserved = Math.max(0, Math.ceil(headerHeight)) + Math.max(0, Math.ceil(footerHeight)) + 4;
+export function computeCanvasSize(viewportWidth, viewportHeight, headerHeight, footerHeight, sidePanelWidth = 0) {
+  const width = Math.max(200, Math.floor(viewportWidth - Math.max(0, Math.ceil(sidePanelWidth))));
+  const reserved = Math.max(0, Math.ceil(headerHeight)) + Math.max(0, Math.ceil(footerHeight)) + 6;
   const height = Math.max(200, Math.floor(viewportHeight - reserved));
-  return {width, height};
+  return { width, height };
 }
 
 /**
@@ -377,7 +506,7 @@ export function computeTransitionFov(baseFov, boost, t) {
  * @param {number} duration seconds total
  * @returns {{ active: boolean, progress: number, scale: number, opacity: number }}
  */
-export function computePulseState(age, duration = 1.45) {
+export function computePulseState(age, duration = 1.55) {
   if (age < 0 || age >= duration) {
     return { active: false, progress: 1, scale: 1, opacity: 0 };
   }
@@ -386,7 +515,28 @@ export function computePulseState(age, duration = 1.45) {
   return {
     active: true,
     progress: p,
-    scale: 1 + eased * 13.5,
-    opacity: (1 - p) * (1 - p) * 0.9,
+    scale: 1 + eased * 18.0,
+    opacity: (1 - p) * (1 - p) * 0.85,
   };
 }
+
+/**
+ * Computes a sequential illumination ripple across planet orbit rings when clicking
+ * Overview ('all'), Inner ('inner'), or Outer ('outer').
+ * @param {number} orbitIndex 0..7 (Mercury..Neptune)
+ * @param {number} waveAge seconds since wave started
+ * @param {'all' | 'inner' | 'outer'} mode
+ * @returns {number} glow intensity 0..1
+ */
+export function computeOrbitWaveGlow(orbitIndex, waveAge, mode = 'all') {
+  if (waveAge < 0 || orbitIndex < 0 || orbitIndex > 7) return 0;
+  if (mode === 'inner' && orbitIndex > 3) return 0;
+  if (mode === 'outer' && orbitIndex < 4) return 0;
+  const localIdx = mode === 'outer' ? orbitIndex - 4 : orbitIndex;
+  const delay = localIdx * 0.14;
+  const localAge = waveAge - delay;
+  const span = 0.95;
+  if (localAge <= 0 || localAge >= span) return 0;
+  return Math.sin((localAge / span) * Math.PI);
+}
+
