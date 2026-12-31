@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solstice Observatory</title>
+    <meta
+      name="description"
+      content="An interactive 3D celestial observatory and kinetic brass orrery built with pure HTML and JavaScript, featuring zero CSS files."
+    />
+    <meta property="og:title" content="Solstice Observatory" />
+    <meta
+      property="og:description"
+      content="An interactive 3D celestial observatory and kinetic brass orrery built with pure HTML and JavaScript, featuring zero CSS files."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body
+    bgcolor="#0a1120"
+    text="#f0ece3"
+    link="#e5b869"
+    vlink="#e5b869"
+    alink="#f8dca0"
+    leftmargin="0"
+    topmargin="0"
+    marginwidth="0"
+    marginheight="0"
+    data-playing="true"
+    data-exploded="false"
+    data-mood="twilight"
+    data-view="overview"
+    data-selected="None"
+  >
+    <header>
+      <table
+        id="top-bar"
+        width="100%"
+        bgcolor="#0d1526"
+        cellpadding="8"
+        cellspacing="0"
+        border="0"
+      >
+        <tr>
+          <td align="left" valign="middle">
+            <font face="Georgia, 'Times New Roman', serif" size="4" color="#f5efe2">
+              <b>Solstice Observatory</b>
+            </font>
+            &nbsp;&nbsp;<font face="Verdana, Arial, sans-serif" size="1" color="#8ea1bf">&middot;&nbsp;&nbsp;Interactive 3D Solar System</font>
+          </td>
+          <td align="right" valign="middle">
+            <nav aria-label="Camera views">
+              <button type="button" id="btn-view-overview" aria-pressed="true">Overview</button>
+              <button type="button" id="btn-view-core" aria-pressed="false">Core</button>
+              <button type="button" id="btn-view-islets" aria-pressed="false">Islets</button>
+              <button type="button" id="btn-view-skyward" aria-pressed="false">Skyward</button>
+              &nbsp;
+              <button type="button" id="btn-reset">Reset</button>
+            </nav>
+          </td>
+        </tr>
+      </table>
+    </header>
+
+    <main>
+      <table width="100%" bgcolor="#0a1120" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td id="viewport-cell" align="center" valign="middle" bgcolor="#0a1120">
+            <canvas
+              id="scene-canvas"
+              data-testid="scene-canvas"
+              width="1280"
+              height="720"
+              aria-label="Interactive 3D Solstice Observatory celestial scene"
+            >
+              Your browser does not support WebGL canvas rendering.
+            </canvas>
+          </td>
+        </tr>
+      </table>
+    </main>
+
+    <footer>
+      <table
+        id="bottom-bar"
+        width="100%"
+        bgcolor="#0d1526"
+        cellpadding="7"
+        cellspacing="0"
+        border="0"
+      >
+        <tr>
+          <td align="left" valign="middle">
+            <button type="button" id="btn-play" aria-pressed="true">Pause</button>
+            &nbsp;
+            <button type="button" id="btn-explode" aria-pressed="false">Explode</button>
+            &nbsp;&nbsp;
+            <label for="select-mood">
+              <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">Sky:</font>
+            </label>
+            <select id="select-mood" aria-label="Sky lighting preset">
+              <option value="twilight" selected>Twilight</option>
+              <option value="dawn">Dawn</option>
+              <option value="golden">Golden</option>
+              <option value="midnight">Midnight</option>
+            </select>
+            &nbsp;&nbsp;
+            <label for="range-speed">
+              <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">Speed:</font>
+            </label>
+            <input
+              id="range-speed"
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              value="1"
+              aria-label="Animation speed"
+            />
+            <font face="'Courier New', monospace" size="1" color="#e5b869">
+              <span id="speed-readout">1.0x</span>
+            </font>
+            &nbsp;&nbsp;
+            <button type="button" id="btn-sound" aria-pressed="false">Sound Off</button>
+          </td>
+          <td align="right" valign="middle">
+            <font face="Verdana, Arial, sans-serif" size="1" color="#b8c4d9">
+              <span id="selected-readout">Drag to orbit &middot; Scroll to zoom &middot; Click any body</span>
+            </font>
+          </td>
+        </tr>
+      </table>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

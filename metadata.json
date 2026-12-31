@@ -1,0 +1,6 @@
+{
+  "name": "Solstice Observatory",
+  "description": "An interactive 3D celestial observatory and kinetic brass orrery built with pure HTML and JavaScript, featuring zero CSS files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
